@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100e17">
+<title>You're invited to Lanyard</title>
+<meta property="og:title" content="You're invited to Lanyard">
+<meta property="og:description" content="Boost your IQ with daily puzzles and a bit of competition. Three word games a day, with boards for your hall, course and uni.">
+<meta name="description" content="Boost your IQ with daily puzzles and a bit of competition. Three word games a day, with boards for your hall, course and uni.">
+<style>
+/* Each player's invite link is this page + ?c=THEIRCODE.
+   Upload this file to mushfiq2506-a11y.github.io as lanyard/index.html.
+   Same look as the app: their invite is a card hanging on a lanyard. */
+:root{--bg:#100e17;--text:#f1eef8;--dim:#aaa4ba;--line:rgba(241,238,248,.09);--on:#15111f;--card:#a99cf5;--mono:ui-monospace,'SF Mono',Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--text);font:16px/24px Inter,-apple-system,system-ui,'Helvetica Neue',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+main{width:100%;max-width:420px;margin:0 auto;padding:0 16px 40px}
+.swing{transform-origin:50% -240px;animation:swing 2.2s ease-in-out}
+@keyframes swing{0%{transform:rotate(-1.7deg)}28%{transform:rotate(1.1deg)}54%{transform:rotate(-.6deg)}78%{transform:rotate(.25deg)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.swing{animation:none}}
+.strap{position:relative;z-index:1;width:200px;height:112px;margin:0 auto -16px}
+.strap svg{display:block;width:200px;height:112px;overflow:visible}
+.card{position:relative;padding:40px 16px 16px;border-radius:20px;background:var(--card);color:var(--on)}
+.card::before{content:'';position:absolute;top:8px;left:50%;width:48px;height:12px;margin-left:-24px;border-radius:6px;background:var(--bg)}
+.card .head{position:absolute;top:12px;left:16px;right:16px;display:flex;justify-content:space-between;font:500 12px/16px var(--mono);color:rgba(21,17,31,.72)}
+.who{display:flex;align-items:center;gap:16px}
+.pic{flex:none;width:72px;height:88px;border-radius:10px;background:rgba(21,17,31,.14);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.pic svg{display:block;width:66px;height:66px}
+.card h1{font-size:28px;line-height:32px;font-weight:600;letter-spacing:-.6px;overflow-wrap:anywhere}
+.card p{margin-top:8px;color:rgba(21,17,31,.78)}
+.code{display:flex;align-items:baseline;justify-content:space-between;margin:16px -16px 0;padding:16px 16px 0;border-top:1px solid rgba(21,17,31,.16);font-size:14px;color:rgba(21,17,31,.78)}
+.code b{font:600 24px/24px var(--mono);letter-spacing:2px;color:var(--on)}
+.btn{display:block;width:100%;height:52px;margin-top:24px;border:0;border-radius:14px;cursor:pointer;background:var(--text);color:var(--on);font:600 16px/52px Inter,-apple-system,system-ui,sans-serif;transition:transform .15s cubic-bezier(.22,1,.36,1)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid var(--card);outline-offset:3px}
+.toast{min-height:24px;margin-top:12px;text-align:center;font-size:15px;color:var(--dim)}
+.steps{list-style:none;margin-top:12px}
+.steps li{padding:16px 0;border-top:1px solid var(--line);color:var(--dim);font-size:15px;line-height:22px}
+.steps li:first-child{border-top:0}
+.steps strong{display:block;margin-bottom:4px;color:var(--text);font-size:16px;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <div class="swing">
+    <div class="strap"><svg viewBox="0 0 200 112" aria-hidden="true"><path fill="none" stroke="#ff8449" stroke-width="8" d="M-93.3 -177.5L87.6 66"/><path fill="none" stroke="#4fd0ea" stroke-width="8" d="M-87.2 -182L97.0 66"/><path fill="none" stroke="#a488ff" stroke-width="8" d="M-81.1 -186.5L106.5 66"/><path d="M-87.2 -182L97.0 66" fill="none" stroke="#100e17" stroke-opacity=".2" stroke-width="23" stroke-dasharray="1 2"/><path d="M287.2 -182L103.0 66" fill="none" stroke="#100e17" stroke-opacity=".55" stroke-width="27"/><path fill="none" stroke="#ff8449" stroke-width="8" d="M281.1 -186.5L93.5 66"/><path fill="none" stroke="#4fd0ea" stroke-width="8" d="M287.2 -182L103.0 66"/><path fill="none" stroke="#a488ff" stroke-width="8" d="M293.3 -177.5L112.4 66"/><path d="M287.2 -182L103.0 66" fill="none" stroke="#100e17" stroke-opacity=".2" stroke-width="23" stroke-dasharray="1 2"/><rect x="76" y="52" width="48" height="22" rx="3" fill="#8f8a9c"/><rect x="76" y="52" width="48" height="2" rx="1" fill="#c4c0ce"/><path d="M82 59h36M82 63h36M82 67h36" stroke="#6d687b" stroke-width="1.5"/><rect x="95" y="74" width="10" height="7" fill="#736e81"/><path d="M100 81c-8 0-10 5-10 10v7a10 10 0 0 0 20 0v-7c0-5-2-10-10-10z" fill="none" stroke="#a8a3b4" stroke-width="4"/><path d="M110 88v9" stroke="#736e81" stroke-width="4"/></svg></div>
+    <div class="card">
+      <div class="head"><span>Lanyard</span><span>Invite</span></div>
+      <div class="who"><div class="pic"><svg viewBox="0 0 48 48" aria-hidden="true" fill="rgba(21,17,31,.34)"><path d="M7 50V27a17 17 0 0 1 34 0v23z"/></svg></div><h1 id="who">A friend saved you a lanyard</h1></div>
+      <p>Boost your IQ with daily puzzles and a bit of competition. Three word games a day, your hall against every other hall. Put it on and see if you can beat them.</p>
+      <div class="code"><span>Your code</span><b id="code">······</b></div>
+    </div>
+  </div>
+  <button class="btn" id="get">Copy the code</button>
+  <div class="toast" id="toast" role="status"></div>
+  <ol class="steps">
+    <li id="s1"><strong>Copy the code</strong>Lanyard is coming to the App Store soon. Keep the code for when it lands.</li>
+    <li><strong>Paste it in the app</strong>When Lanyard asks "Did a friend invite you?", tap Paste.</li>
+    <li><strong>Share it with 4 friends</strong>That opens the games, and the friend who sent you this already counts as one. Finish a game and they get 25 points.</li>
+  </ol>
+</main>
+<script>
+// Fill these in once they exist. The key is the PUBLIC publishable / anon key, the same one the app uses.
+const APP_STORE_URL = '';
+const SUPABASE_URL = 'https://aisgagilxidgcrdmusct.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_dYZentu091tXrJskwP1HIA_B0m2UJ5H';
+
+const code = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^0-9A-F]/g, '').slice(0, 6);
+document.getElementById('code').textContent = code || '——';
+if (code && SUPABASE_URL && SUPABASE_KEY){
+  fetch(SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/rpc/ly_invite_info', {
+    method:'POST', headers:{ apikey:SUPABASE_KEY, 'Content-Type':'application/json' }, body:JSON.stringify({ p_code:code })
+  }).then(r => r.json()).then(r => {
+    if (r && r.name) document.getElementById('who').textContent = r.name + ' saved you a lanyard';
+  }).catch(() => {});
+}
+if (APP_STORE_URL){
+  document.getElementById('get').textContent = code ? 'Copy code and get the app' : 'Get the app';
+  document.getElementById('s1').innerHTML = '<strong>Get Lanyard from the App Store</strong>The button copies the code for you first.';
+} else if (!code) document.getElementById('get').style.display = 'none';
+// chat apps open links in their own browser, and some of those refuse the clipboard API
+async function copy(text){
+  try{ await navigator.clipboard.writeText(text); return true; }catch(e){}
+  const t = document.createElement('textarea'); t.value = text; t.readOnly = true; t.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+  document.body.appendChild(t); t.focus({ preventScroll:true }); t.select(); t.setSelectionRange(0, text.length);
+  let ok = false; try{ ok = document.execCommand('copy'); }catch(e){}
+  t.remove(); return ok;
+}
+document.getElementById('get').onclick = async () => {
+  if (code) document.getElementById('toast').textContent = await copy(code) ? 'Code ' + code + ' copied' : 'Your code: ' + code;
+  if (APP_STORE_URL) setTimeout(() => { location.href = APP_STORE_URL; }, 600);
+};
+</script>
+</body>
+</html>
