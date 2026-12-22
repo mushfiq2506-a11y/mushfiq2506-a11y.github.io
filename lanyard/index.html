@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#100e17">
 <title>You're invited to Lanyard</title>
 <meta property="og:title" content="You're invited to Lanyard">
-<meta property="og:description" content="Boost your IQ with daily puzzles and a bit of competition. Three word games a day, with boards for your hall, course and uni.">
+<meta property="og:description" content="Three word games a day, the same ones for everyone. Your hall against every other hall.">
 <meta property="og:image" content="https://mushfiq2506-a11y.github.io/lanyard/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Boost your IQ with daily puzzles and a bit of competition. Three word games a day, with boards for your hall, course and uni.">
+<meta name="description" content="Three word games a day, the same ones for everyone. Your hall against every other hall.">
 <style>
-/* Each player's invite link is this page + ?c=THEIRCODE.
+/* Each player's invite link is this page + ?c=THEIRCODE. A private group's link adds &g=GROUPCODE, and that code is the one shown.
    Upload this file to mushfiq2506-a11y.github.io as lanyard/index.html.
    Same look as the app: their invite is a card hanging on a lanyard. */
 :root{--bg:#100e17;--text:#f1eef8;--dim:#aaa4ba;--line:rgba(241,238,248,.09);--on:#15111f;--card:#a99cf5;--mono:ui-monospace,'SF Mono',Menlo,monospace}
@@ -52,16 +52,16 @@ main{width:100%;max-width:420px;margin:0 auto;padding:0 16px 40px}
     <div class="card">
       <div class="head"><span>Lanyard</span><span>Invite</span></div>
       <div class="who"><div class="pic"><svg viewBox="0 0 48 48" aria-hidden="true" fill="rgba(21,17,31,.34)"><path d="M7 50V27a17 17 0 0 1 34 0v23z"/></svg></div><h1 id="who">A friend saved you a lanyard</h1></div>
-      <p>Boost your IQ with daily puzzles and a bit of competition. Three word games a day, your hall against every other hall. Put it on and see if you can beat them.</p>
+      <p>Three word games a day, the same ones for everyone. Your hall against every other hall. Put it on and see if you can beat them.</p>
       <div class="code"><span>Your code</span><b id="code">······</b></div>
     </div>
   </div>
   <button class="btn" id="get">Copy the code</button>
   <div class="toast" id="toast" role="status"></div>
   <ol class="steps">
-    <li id="s1"><strong>Copy the code</strong>Lanyard is coming to the App Store soon. Keep the code for when it lands.</li>
-    <li><strong>Paste it in the app</strong>When you sign up, tap "Invited by a friend?", then Paste.</li>
-    <li><strong>Share it with 4 friends</strong>Today's word is open straight away. Sharing opens the other two games, and the friend who sent you this already counts as one. Finish a game and they get 25 points.</li>
+    <li id="s1"><strong>Copy the code</strong>Lanyard is coming to the App Store soon. It's iPhone only for now. Keep the code for when it lands.</li>
+    <li><strong>Paste it in the app</strong>When you sign up, tap "Invited by a friend?", then Paste.<span id="grp"></span></li>
+    <li><strong>Share it with 4 friends</strong>Today's word is open straight away. Sharing opens the other two games, and the friend who sent you this already counts as one. Finish a game and it counts towards a hat for them.</li>
   </ol>
 </main>
 <script>
@@ -70,15 +70,17 @@ const APP_STORE_URL = '';
 const SUPABASE_URL = 'https://aisgagilxidgcrdmusct.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_dYZentu091tXrJskwP1HIA_B0m2UJ5H';
 
-const code = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^0-9A-F]/g, '').slice(0, 6);
+const link = new URLSearchParams(location.search), group = (link.get('g') || '').toUpperCase().match(/^G[B-DFHJ-NPQRTV-Y346789]{5}$/);
+const code = group ? group[0] : (link.get('c') || '').toUpperCase().replace(/[^0-9A-F]/g, '').slice(0, 6);   // a group's code works as an invite too
 document.getElementById('code').textContent = code || '——';
 if (code && SUPABASE_URL && SUPABASE_KEY){
   fetch(SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/rpc/ly_invite_info', {
     method:'POST', headers:{ apikey:SUPABASE_KEY, 'Content-Type':'application/json' }, body:JSON.stringify({ p_code:code })
   }).then(r => r.json()).then(r => {
-    if (r && r.name) document.getElementById('who').textContent = r.name + ' saved you a lanyard';
+    if (r && r.name) document.getElementById('who').textContent = r.group ? r.name + ' wants you in ' + r.group : r.name + ' saved you a lanyard';
   }).catch(() => {});
 }
+if (group) document.getElementById('grp').textContent = ' Already playing? On the home screen, tap Groups, then Join with a code.';
 if (APP_STORE_URL){
   document.getElementById('get').textContent = code ? 'Copy code and get the app' : 'Get the app';
   document.getElementById('s1').innerHTML = '<strong>Get Lanyard from the App Store</strong>The button copies the code for you first.';
